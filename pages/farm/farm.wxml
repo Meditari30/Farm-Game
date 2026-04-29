@@ -1,0 +1,73 @@
+<view class="farm-page time-{{timeTone}}">
+  <view class="sky">
+    <view class="sun"></view>
+    <view class="cloud cloud-a"></view>
+    <view class="cloud cloud-b"></view>
+    <view class="hill hill-back"></view>
+    <view class="hill hill-front"></view>
+    <view class="barn">
+      <view class="roof"></view>
+      <view class="body">
+        <view class="door"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="hud">
+    <view class="hud-card">
+      <text class="hud-label">第 {{game.day}} 天 · {{game.season}} · {{game.weather}}</text>
+      <text class="hud-main">{{game.clock}}</text>
+    </view>
+    <view class="wallet">
+      <text>🪙 {{game.gold}}</text>
+      <text>⚡ {{game.energy}}/{{game.maxEnergy}}</text>
+      <text>Lv.{{game.level}}</text>
+    </view>
+  </view>
+
+  <view class="xp-bar">
+    <view class="xp-fill" style="width: {{xpPercent}}%;"></view>
+  </view>
+
+  <view class="farm-wrap">
+    <view class="plot-grid">
+      <block wx:for="{{plots}}" wx:key="id">
+        <button class="plot {{item.cropId ? 'planted' : ''}} {{item.watered ? 'watered' : ''}} {{item.ready ? 'ready' : ''}} {{item.bounce ? 'bounce' : ''}}" data-id="{{item.id}}" bindtap="onPlotTap">
+          <view class="soil-lines"></view>
+          <view wx:if="{{item.cropId}}" class="crop stage-{{item.stage}}">
+            <text class="crop-emoji">{{item.emoji}}</text>
+            <view class="sprout-shadow"></view>
+          </view>
+          <view wx:if="{{item.ready}}" class="spark spark-a"></view>
+          <view wx:if="{{item.ready}}" class="spark spark-b"></view>
+        </button>
+      </block>
+    </view>
+  </view>
+
+  <view class="toast panel">{{game.toast}}</view>
+
+  <scroll-view class="seed-row" scroll-x>
+    <block wx:for="{{cropList}}" wx:key="id">
+      <button class="seed-chip {{game.selectedSeed === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="selectSeed">
+        <text class="seed-icon">{{item.emoji}}</text>
+        <text>{{item.seedName}}</text>
+        <text class="seed-count">x{{item.seedCount}}</text>
+      </button>
+    </block>
+  </scroll-view>
+
+  <view class="toolbar panel">
+    <block wx:for="{{tools}}" wx:key="id">
+      <button class="tool {{game.selectedTool === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="selectTool">
+        <text class="tool-icon">{{item.icon}}</text>
+        <text>{{item.name}}</text>
+      </button>
+    </block>
+  </view>
+
+  <view class="quick-actions">
+    <button class="pixel-btn" bindtap="sleep">睡觉</button>
+    <button class="pixel-btn secondary" bindtap="sellOne">卖当前作物</button>
+  </view>
+</view>

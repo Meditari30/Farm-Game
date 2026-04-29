@@ -1,0 +1,48 @@
+<view class="shop-page">
+  <view class="shop-hero">
+    <view>
+      <text class="hero-title">松果种子铺</text>
+      <text class="hero-sub">挑选本季作物，安排你的下一批田地。</text>
+    </view>
+    <view class="coin-box">🪙 {{game.gold}}</view>
+  </view>
+
+  <view class="section-title">种子货架</view>
+  <view class="goods-list">
+    <block wx:for="{{cropList}}" wx:key="id">
+      <view class="good panel">
+        <view class="good-icon">{{item.emoji}}</view>
+        <view class="good-info">
+          <view class="good-head">
+            <text class="good-name">{{item.seedName}}</text>
+            <text class="season">{{item.season}}</text>
+          </view>
+          <text class="good-meta">成熟需 {{item.waterNeed}} 次照料 · 售价 {{item.sell}} 金</text>
+          <view class="owned">
+            <text>种子 x{{item.seedCount}}</text>
+            <text>仓库 x{{item.bagCount}}</text>
+          </view>
+        </view>
+        <view class="buy-box">
+          <text class="price">{{item.buy}} 金</text>
+          <button class="pixel-btn small" data-id="{{item.id}}" data-count="1" bindtap="buySeed">买 1</button>
+          <button class="pixel-btn small alt" data-id="{{item.id}}" data-count="5" bindtap="buySeed">买 5</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section-title">仓库出售</view>
+  <view class="sell-grid">
+    <block wx:for="{{cropList}}" wx:key="id">
+      <button class="sell-card panel" data-id="{{item.id}}" bindtap="sellCrop">
+        <text class="sell-icon">{{item.emoji}}</text>
+        <text class="sell-name">{{item.name}}</text>
+        <text class="sell-count">x{{item.bagCount}}</text>
+        <text class="sell-price">卖出 +{{item.sell}}</text>
+      </button>
+    </block>
+  </view>
+
+  <view class="toast panel">{{game.toast}}</view>
+</view>

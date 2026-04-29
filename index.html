@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>云杉谷农场</title>
+    <link rel="stylesheet" href="./web/styles.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <section class="farm-stage" id="farmStage">
+        <div class="sky">
+          <div class="sun"></div>
+          <div class="cloud cloud-a"></div>
+          <div class="cloud cloud-b"></div>
+          <div class="hill hill-back"></div>
+          <div class="hill hill-front"></div>
+          <div class="barn">
+            <div class="roof"></div>
+            <div class="body"><div class="door"></div></div>
+          </div>
+          <div class="pond"></div>
+          <div class="fence"></div>
+        </div>
+
+        <header class="hud">
+          <div class="date-card">
+            <span id="dateText">第 1 天 · 春 · 晴</span>
+            <strong id="clockText">06:20</strong>
+          </div>
+          <div class="stat-strip">
+            <span id="goldText">🪙 120</span>
+            <span id="energyText">⚡ 28/28</span>
+            <span id="levelText">Lv.1</span>
+          </div>
+        </header>
+
+        <div class="xp-track" aria-label="经验条">
+          <div class="xp-fill" id="xpFill"></div>
+        </div>
+
+        <main class="farm-board">
+          <div class="plot-grid" id="plotGrid"></div>
+        </main>
+
+        <div class="message panel" id="messageText">新的一天开始了，先给地块播种吧。</div>
+
+        <div class="seed-dock" id="seedDock"></div>
+
+        <nav class="tool-dock panel" id="toolDock"></nav>
+
+        <div class="action-row">
+          <button class="pixel-btn" id="sleepBtn">睡觉</button>
+          <button class="pixel-btn orange" id="sellCurrentBtn">卖当前作物</button>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="shop">商店</button>
+          <button class="tab" data-tab="orders">订单</button>
+          <button class="tab" data-tab="bag">仓库</button>
+        </div>
+
+        <section class="panel drawer active" id="shopPanel">
+          <div class="drawer-head">
+            <h2>松果种子铺</h2>
+            <span id="shopGold">🪙 120</span>
+          </div>
+          <div class="goods-list" id="goodsList"></div>
+        </section>
+
+        <section class="panel drawer" id="ordersPanel">
+          <div class="drawer-head">
+            <h2>村口公告板</h2>
+            <span>委托</span>
+          </div>
+          <div class="order-list" id="orderList"></div>
+        </section>
+
+        <section class="panel drawer" id="bagPanel">
+          <div class="drawer-head">
+            <h2>仓库</h2>
+            <span>作物库存</span>
+          </div>
+          <div class="bag-grid" id="bagGrid"></div>
+          <button class="pixel-btn reset" id="resetBtn">重置存档</button>
+        </section>
+      </aside>
+    </div>
+
+    <script src="./web/game.js"></script>
+  </body>
+</html>

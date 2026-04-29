@@ -1,0 +1,57 @@
+<view class="orders-page">
+  <view class="board-head">
+    <view>
+      <text class="title">村口公告板</text>
+      <text class="subtitle">完成订单解锁更快的等级成长。</text>
+    </view>
+    <view class="level-card">Lv.{{game.level}}</view>
+  </view>
+
+  <view class="order-list">
+    <block wx:for="{{orders}}" wx:key="id">
+      <view class="order panel {{item.completed ? 'done' : ''}}">
+        <view class="pin"></view>
+        <view class="order-top">
+          <view>
+            <text class="order-title">{{item.title}}</text>
+            <text class="order-desc">{{item.desc}}</text>
+          </view>
+          <text class="badge">{{item.completed ? '已完成' : '委托'}}</text>
+        </view>
+
+        <view class="needs">
+          <block wx:for="{{item.requireList}}" wx:for-item="need" wx:key="id">
+            <view class="need {{need.enough ? 'enough' : ''}}">
+              <text class="need-icon">{{need.emoji}}</text>
+              <text>{{need.name}}</text>
+              <text>{{need.have}}/{{need.need}}</text>
+            </view>
+          </block>
+        </view>
+
+        <view class="reward">
+          <text>奖励 🪙 {{item.rewardGold}}</text>
+          <text>经验 +{{item.rewardXp}}</text>
+        </view>
+
+        <button class="pixel-btn" disabled="{{item.completed}}" data-id="{{item.id}}" bindtap="completeOrder">
+          {{item.completed ? '已经交付' : '交付订单'}}
+        </button>
+      </view>
+    </block>
+  </view>
+
+  <view class="inventory panel">
+    <text class="inv-title">当前仓库</text>
+    <view class="inv-grid">
+      <block wx:for="{{inventory}}" wx:key="id">
+        <view class="inv-item">
+          <text>{{item.emoji}}</text>
+          <text>x{{item.count}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="toast panel">{{game.toast}}</view>
+</view>

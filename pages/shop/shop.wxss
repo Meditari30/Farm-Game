@@ -1,0 +1,192 @@
+.shop-page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 140rpx;
+  background: linear-gradient(180deg, #c8ecb4 0%, #ffe6a3 44%, #e0b074 100%);
+}
+
+.shop-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 190rpx;
+  padding: 26rpx;
+  border: 5rpx solid #744b2d;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #fff7d6, #f4c66d);
+  box-shadow: 0 14rpx 0 rgba(116, 75, 45, 0.2);
+}
+
+.hero-title {
+  display: block;
+  color: #2f6d4a;
+  font-size: 46rpx;
+  font-weight: 900;
+}
+
+.hero-sub {
+  display: block;
+  width: 420rpx;
+  margin-top: 12rpx;
+  color: #756649;
+  font-size: 25rpx;
+  line-height: 1.35;
+}
+
+.coin-box {
+  min-width: 160rpx;
+  padding: 18rpx;
+  border: 4rpx solid rgba(116, 75, 45, 0.28);
+  border-radius: 18rpx;
+  text-align: center;
+  color: #5d3c22;
+  background: rgba(255, 255, 255, 0.56);
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.section-title {
+  margin: 34rpx 4rpx 16rpx;
+  color: #493820;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.goods-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.good {
+  display: grid;
+  grid-template-columns: 92rpx 1fr 150rpx;
+  gap: 18rpx;
+  align-items: center;
+  padding: 18rpx;
+}
+
+.good-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92rpx;
+  height: 92rpx;
+  border: 4rpx solid #9f7544;
+  border-radius: 16rpx;
+  background: #fff0ba;
+  font-size: 52rpx;
+}
+
+.good-info {
+  min-width: 0;
+}
+
+.good-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.good-name {
+  color: #3c442b;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.season {
+  padding: 5rpx 10rpx;
+  border-radius: 99rpx;
+  color: #fff7d6;
+  background: #2f6d4a;
+  font-size: 20rpx;
+  font-weight: 800;
+}
+
+.good-meta {
+  display: block;
+  margin-top: 8rpx;
+  color: #7c7057;
+  font-size: 23rpx;
+}
+
+.owned {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 10rpx;
+  color: #66502f;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.buy-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.price {
+  text-align: center;
+  color: #9d5d2f;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.small {
+  min-height: 58rpx;
+  font-size: 23rpx;
+  box-shadow: 0 6rpx 0 #744b2d;
+}
+
+.alt {
+  background: linear-gradient(180deg, #e8a74f, #a76231);
+}
+
+.sell-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.sell-card {
+  min-height: 168rpx;
+  padding: 18rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.sell-card:active {
+  transform: scale(0.97);
+}
+
+.sell-icon {
+  font-size: 44rpx;
+}
+
+.sell-name {
+  color: #3c442b;
+  font-size: 26rpx;
+  font-weight: 900;
+}
+
+.sell-count {
+  color: #2f6d4a;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.sell-price {
+  color: #9d5d2f;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.toast {
+  margin-top: 24rpx;
+  padding: 18rpx;
+  color: #4e3d24;
+  font-size: 26rpx;
+  font-weight: 700;
+}

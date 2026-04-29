@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/farm/farm",
+    "pages/shop/shop",
+    "pages/orders/orders"
+  ],
+  "window": {
+    "navigationBarTitleText": "云杉谷农场",
+    "navigationBarBackgroundColor": "#2f6d4a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#d7f0c0"
+  },
+  "tabBar": {
+    "color": "#6d6b53",
+    "selectedColor": "#2f6d4a",
+    "backgroundColor": "#fff7d6",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/farm/farm",
+        "text": "农场"
+      },
+      {
+        "pagePath": "pages/shop/shop",
+        "text": "商店"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单"
+      }
+    ]
+  }
+}
